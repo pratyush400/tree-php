@@ -4,6 +4,8 @@ include 'db_connect.php';
 
 
 $sql = "SELECT Neighbourhood FROM Bird";
+$stmt = $pdo->prepare($sql);
+$stmt->execute();
 $results = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 ?>
@@ -19,18 +21,12 @@ $results = $stmt->fetchAll(PDO::FETCH_ASSOC);
   <link rel="stylesheet" href="index.css">
 </head>
 <body class="reg_bod">
-          <script>
-          const formSelect = document.getElementById('form-selector'),   
-          myForms    = document.getElementById('my-forms');
-formSelect.oninput=()=>{ myForms.className = `f-${formSelect.value}` }
-        </script>
   <div class="content">
   <h1><b>Welcome to Portland Bird-Tree Database!</b></h1>
   <div class="container">
   <div class="card">
     What would you like to know ?
     <div class="form-container">
-      <form action="tree/query.php" method="post">
       <div class="form-group">
           <label for="query-type"> Search & Update the Portland-Tree Database!<span style="color: red;">*</span></label>
           <select id="form-selector">
@@ -38,10 +34,11 @@ formSelect.oninput=()=>{ myForms.className = `f-${formSelect.value}` }
   <option value="Find">Find</option>
   <option value="Update">Update</option>
 </select>
+</form>
           <div id="my-forms">
-          <form name="Find">
+            <form name="Find">
             <h4>Pick your location</h4>
-            <form id="myForm" method="POST" class="morals-form">
+            <form id="myForm" method="POST" class="bird-form">
   <?php foreach ($results as $row): ?>
     <div class="Location">
       <span class="location-id">
@@ -56,19 +53,16 @@ formSelect.oninput=()=>{ myForms.className = `f-${formSelect.value}` }
       >
     </div>
   <?php endforeach; ?>
-
   <input type="submit" value="Submit" class="submit-btn">
 </form>
-          </form>
-          <form name="Update">
-            <h4> form Output</h4>
-          </form>
-        <input type="submit" name="submit" value="submit" class="submit-btn">
-
-      </form>
     </div>
   </div>
   </div>
   </div>
+          <script>
+          const formSelect = document.getElementById('form-selector'),   
+          myForms    = document.getElementById('my-forms');
+formSelect.oninput=()=>{ myForms.className = `f-${formSelect.value}` }
+        </script>
 </body>
 </html>
