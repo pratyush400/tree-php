@@ -3,7 +3,7 @@ session_start();
 include 'db_connect.php';
 
 
-$sql = "SELECT Neighbourhood FROM Bird";
+$sql = "SELECT DISTINCT Neighbourhood FROM Bird LIMIT 10";
 $stmt = $pdo->prepare($sql);
 $stmt->execute();
 $results = $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -25,44 +25,50 @@ $results = $stmt->fetchAll(PDO::FETCH_ASSOC);
   <h1><b>Welcome to Portland Bird-Tree Database!</b></h1>
   <div class="container">
   <div class="card">
-    What would you like to know ?
-    <div class="form-container">
-      <div class="form-group">
-          <label for="query-type"> Search & Update the Portland-Tree Database!<span style="color: red;">*</span></label>
-          <select id="form-selector">
-  <option value="query" selected disabled>pick one !</option>
-  <option value="Find">Find</option>
-  <option value="Update">Update</option>
-</select>
-</form>
-          <div id="my-forms">
-            <form name="Find">
-            <h4>Pick your location</h4>
-            <form id="myForm" method="POST" class="bird-form">
-  <?php foreach ($results as $row): ?>
-    <div class="Location">
-      <span class="location-id">
-        <?php echo htmlspecialchars($row['Neighbourhood']); ?>
-      </span>
-      <input 
-        class="moral-check"
-        type="checkbox" 
-        name="commandments[]" 
-        id="chk_<?php echo $row['Neighbourhood']; ?>" 
-        value="<?php echo $row['Neighbourhood']; ?>"
-      >
-    </div>
-  <?php endforeach; ?>
-  <input type="submit" value="Submit" class="submit-btn">
-</form>
-    </div>
+    Search & Update the Portland-Tree Database!<br><br>
+          <label for="query-type"> What would you like to do? <span style="color: red;">*</span></label>
+<div class="form-container">  
+  <form>
+  <select id="form-selector">
+    <option value="" selected disabled>pick one !</option>
+    <option value="Find">Find</option>
+    <option value="Update">Update</option>
+  </select>
+  </form>
+
+  <div id="my-forms">
+    <form id="form-Find" action="tree/query.php" method="POST" style="display:none;">
+      <h4>Pick your location</h4>
+      <?php foreach ($results as $row): ?>
+        <div class="Location">
+          <span><?php echo htmlspecialchars($row['Neighbourhood']); ?></span>
+          <input type="checkbox" name="commandments[]" value="<?php echo htmlspecialchars($row['Neighbourhood']); ?>">
+        </div>
+      <?php endforeach; ?>
+      <input type="submit" value="Search" class="submit-btn">
+    </form>
+    <form id="form-Update" action="tree/update.php" method="POST" style="display:none;">
+      <h4>Update Record</h4>
+      <input type="submit" value="Update" class="submit-btn">
+    </form>
   </div>
-  </div>
-  </div>
-          <script>
-          const formSelect = document.getElementById('form-selector'),   
-          myForms    = document.getElementById('my-forms');
-formSelect.oninput=()=>{ myForms.className = `f-${formSelect.value}` }
-        </script>
+</div>
+
+<script>
+  const selector = document.getElementById('form-selector');
+  const findForm = document.getElementById('form-Find');
+  const updateForm = document.getElementById('form-Update');
+
+  selector.addEventListener('change', () => {
+    // Hide all first
+    findForm.style.display = 'none';
+    updateForm.style.display = 'none';
+
+    // Show the selected one
+    if (selector.value === 'Find') findForm.style.display = 'block';
+    if (selector.value === 'Update') updateForm.style.display = 'block';
+  });
+</script>
+
 </body>
 </html>
