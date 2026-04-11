@@ -1,26 +1,6 @@
 <?php
-ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
-error_reporting(E_ALL); 
+include 'db_connect.php'; ?>
 
-include 'db_connect.php';
-
-?>
-<!-- 
-
-<?php
-$host = "localhost"; 
-$dbname = "tree";
-$user = "root";
-$pass = '';
-
-try {
-    $pdo = new PDO("mysql:host=$host;dbname=$dbname;charset=utf8", $user, $pass);
-    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-} catch (PDOException $e) {
-    die("Connection failed: " . $e->getMessage());
-}
- ?> -->
 
 <!DOCTYPE html>
 <html lang="en">
@@ -30,6 +10,7 @@ try {
     <title>Document</title>
 </head>
 <body>
-    connected
+    Hellp
+    
 </body>
 </html>

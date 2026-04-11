@@ -1,5 +1,4 @@
 :root{
-  /* Color palette */
   --orange: rgb(205 144 81);   
   --grey-green: rgb(80 95 91);    
   --off-white: rgb(247 246 242);  
@@ -22,8 +21,13 @@ body{
   color: var(--text);
   line-height: 1.55;
 }
-
-/* Background img + Dark overlay */
+.search-input::placeholder {
+  color: white !important;
+  opacity: 1 !important; 
+}
+.search-input::-webkit-input-placeholder { color: #ffffff !important; }
+.search-input::-moz-placeholder { color: #ffffff !important; opacity: 1 !important; }
+.search-input:-ms-input-placeholder { color: #ffffff !important; }
 body::before {
     content: "";
     position: fixed;
@@ -57,7 +61,6 @@ body::after{
     text-align:center;
 }
 
-/* Header + Paragraphs */
 .content h1{
   margin: 0 0 14px;
   font-weight: 700;
@@ -88,11 +91,12 @@ body::after{
 }
 
 .card {
-    background-color: rgba(111, 162, 167, 0.75);
+    background-color: rgba(255, 255, 255, 0.75);
     width: 500px;
     border-radius: 10px;
     padding: 10px;
-    border: 1px solid rgba(255 255 255 / .14);
+    background: rgba(0, 0, 0, 0.3); 
+    border: 1px solid rgba(255, 255, 255, 0.25);
     backdrop-filter: blur(6px) saturate(1.2);
     -webkit-backdrop-filter: blur(6px) saturate(1.2);
     box-shadow: var(--shadow);
@@ -114,22 +118,17 @@ body::after{
     font-weight: 500;
     letter-spacing: 0.3px;
   }
-  .form-group input, .form-group select {
+ .form-group select {
     width: 100%;
     padding: 10px;
     box-sizing: border-box; 
-    background: rgba(255 255 255 / .45);
-    border: 1px solid rgba(255 255 255 / .25);
+    background: rgb(255, 255, 255); 
+    border: 1px solid rgba(255, 255, 255, 0.25);
     border-radius: 4px;
     font-size: 15px;
     font-family: inherit;
-    color: black;
+    color: white;
     transition: border-color .15s ease, background .15s ease;
-  }
-  .form-group input:focus{
-    border-color: var(--orange);
-    background: rgba(255 255 255 / .3);
-    outline: none;
   }
   .submit-btn {
     width: 80%;
