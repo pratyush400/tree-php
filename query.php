@@ -1,43 +1,64 @@
 <?php
+session_start();
 include 'db_connect.php';
-
+$res = [];
 if (isset($_POST['submitBirdView'])) {
-    
+    $queryName = 'Bird Observation Results from ';
     $location= $_POST['location'];
     $date_from = $_POST['date_from'];
     $date_to = $_POST['date_to'];
+    $queryAttribute1 = $_POST['date_from'];
+    $queryAttribute2 = $_POST['date_to'];
+        $queryFiller = ' to ';
+        $queryFiller2 = ' in ';
+
+
+
 
     $query_BView = $_POST['submitBirdView'];
+    $var = 'SpeciesCommon';
+    $var2 = '';
+    $var3 = '';
 
       $stmt = $pdo->prepare("SELECT SpeciesCommon
                               FROM BirdSpecies
                               JOIN Bird ON Bird.BirdSpeciesID = BirdSpecies.ID 
-                              WHERE Bird.Neighbourhood = '$location' AND Bird.ObservedDate BETWEEN $date_from and $date_to");
-      $stmt->execute([$query_BView]);
+                              WHERE Bird.Neighbourhood = '$location' AND Bird.ObservedDate BETWEEN '$date_from' and '$date_to'");
+      $stmt->execute();
       
-      $res = $stmt->fetch(PDO::FETCH_ASSOC);
+      $res = $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
 
 if (isset($_POST['submitTreeView'])) {
-    try{
-    
+    $queryName = 'Tree Observation Results of the species: ';
+    $queryAttribute1 = $_POST['tree-species'];
+    $queryAttribute2 = $_POST['size'];
+    $queryFiller = 'and of Size: ';
+    $queryFiller2 = '';
+    $location = '';
+    $var = 'Total';
+    $var2 = 'XCoordinate';
+    $var3 = 'YCoordinate';
+
+
+
     $TSpecies= $_POST['tree-species'];
     $size = $_POST['size'];
-
     $query_TView = $_POST['submitTreeView'];
-
-      $stmt = $pdo->prepare("SELECT ID 
-                              FROM Tree
-                              WHERE Tree.Speices = '$TSpecies' AND Tree.MatureSize = '$size' ");
-      $stmt->execute([$query_TView]);
+    //   $stmt = $pdo->prepare("SELECT ID, XCoordinate, YCoordinate FROM Tree
+    //                         WHERE Tree.Species = '$TSpecies' AND Tree.MatureSize = '$size'");
+        $stmt = $pdo->prepare("INSERT COUNT(*) AS Total FROM Tree
+                            WHERE Tree.Species = '$TSpecies' AND Tree.MatureSize = '$size'");
+      $stmt->execute();
       
-      $res = $stmt->fetch(PDO::FETCH_ASSOC);
+      $res = $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
-    catch (Exception $e) {
-      echo 'Failed to redirect: ' . $e->getMessage();
-   }
-      }
+
+
+
 ?>
+
+
 
 <!DOCTYPE html>
 <html lang="en">
@@ -50,16 +71,23 @@ if (isset($_POST['submitTreeView'])) {
   <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="index.css">
 </head>
-<body class="bod">
-        <div id="" class="card tab-content active-tab">
-        <h2>Top 5 Stricken Morals</h2>
+<body class="reg_bod">
+      <div class="content">
+                <h2>Here are your <?php echo $queryName ?>  <?php echo $queryAttribute1?> <?php echo $queryFiller?>  <?php echo $queryAttribute2?> <?php echo $queryFiller2?> <?php echo $location?> </h2>
+                  <div class="container">
+  <div class="card">
+        <div class="content">
         <ol>
             <?php foreach ($res as $row): ?>
                 <li>
-                    <span class="queryview"><?php echo htmlspecialchars($res); ?></span> 
+                    <span class="queryview"><?php echo htmlspecialchars($row[$var]); ?>   <?php echo htmlspecialchars($row[$var2]); ?>  <?php echo htmlspecialchars($row[$var3]); ?> </span> 
                 </li>
             <?php endforeach; ?>
+
         </ol>
+            </div>
+            </div>
+            </div>
     </div>
 </body>
 </html>

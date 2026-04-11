@@ -49,7 +49,7 @@ $results_bird = $stmt_bird->fetchAll(PDO::FETCH_ASSOC);
 
   <div id="my-forms">
     <!-- Bird Form -->
-    <form id="form-View-birds" action="tree/query.php" method="POST" style="display:none;">
+    <form id="form-View-birds" action="query.php" method="POST" style="display:none;">
       <h4>View the number of Birds in Portland!</h4>
          <div class="form-group location-selection-group">
     <label>Select the location <span style="color: red;">*</span></label>
@@ -74,11 +74,11 @@ $results_bird = $stmt_bird->fetchAll(PDO::FETCH_ASSOC);
           <input type="date" id="date-to" name="date_to" required
             min="2000-01-01">
         </div>
-      <input type="submit" value="submitBirdView" class="submit-btn">
+      <input type="submit" name ="submitBirdView" value = "Search" class="submit-btn">
     </form>
     <!-- Tree Form -->
 
-        <form id="form-View-Trees" action="tree/query.php" method="POST" style="display:none;">
+        <form id="form-View-Trees" action="query.php" method="POST" style="display:none;">
       <h4>View the number of Trees in Portland!</h4>
          <div class="form-group tree-selection-group">
     <label>Select the Tree Species <span style="color: red;">*</span></label>
@@ -97,16 +97,16 @@ $results_bird = $stmt_bird->fetchAll(PDO::FETCH_ASSOC);
           <label for="size">Tree Size<span style="color: red;">*</span></label>
           <select name="size" id="size">
                 <option value="" selected disabled>Select Size ....</option>
-    <option value="small">Small</option>
-    <option value="medium">Medium</option>
-    <option value="large">Large</option></select>
+    <option value="Small">Small</option>
+    <option value="Medium">Medium</option>
+    <option value="Large">Large</option></select>
         </div>
 
-      <input type="submit" value="Search" class="submit-btn">
+      <input type="submit" name ="submitTreeView" value = "Search" class="submit-btn">
     </form>
     <!-- Bird Update form -->
 
-    <form id="form-Update" action="tree/query.php" method="POST" style="display:none;">
+    <form id="form-Update" action="query.php" method="POST" style="display:none;">
       <h4>Update Bird Observation Record!</h4>
       <div class="form-group bird-selection-group">
 
@@ -127,7 +127,7 @@ $results_bird = $stmt_bird->fetchAll(PDO::FETCH_ASSOC);
             min="2000-01-01">
         </div>
 
-      <input type="submit" value="Update" class="submit-btn">
+      <input type="submit" name ="Update" value = "Update" class="submit-btn">
     </form>
   </div>
 </div>
