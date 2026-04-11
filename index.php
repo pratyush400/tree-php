@@ -8,10 +8,15 @@ $stmt = $pdo->prepare($sql);
 $stmt->execute();
 $results = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-$sql_tree = "SELECT DISTINCT  FROM Bird ";
-$stmt = $pdo->prepare($sql);
-$stmt->execute();
-$results = $stmt->fetchAll(PDO::FETCH_ASSOC);
+$sql_tree = "SELECT DISTINCT Species FROM Tree ";
+$stmt_tree = $pdo->prepare($sql_tree);
+$stmt_tree->execute();
+$results_tree = $stmt_tree->fetchAll(PDO::FETCH_ASSOC);
+
+$sql_bird = "SELECT DISTINCT SpeciesCommon FROM BirdSpecies ";
+$stmt_bird = $pdo->prepare($sql_bird);
+$stmt_bird->execute();
+$results_bird = $stmt_bird->fetchAll(PDO::FETCH_ASSOC);
 
 ?>
 <!DOCTYPE html>
@@ -69,41 +74,59 @@ $results = $stmt->fetchAll(PDO::FETCH_ASSOC);
           <input type="date" id="date-to" name="date_to" required
             min="2000-01-01">
         </div>
-      <input type="submit" value="Search" class="submit-btn">
+      <input type="submit" value="submitBirdView" class="submit-btn">
     </form>
     <!-- Tree Form -->
 
         <form id="form-View-Trees" action="tree/query.php" method="POST" style="display:none;">
       <h4>View the number of Trees in Portland!</h4>
-         <div class="form-group location-selection-group">
-    <label>Select the location <span style="color: red;">*</span></label>
+         <div class="form-group tree-selection-group">
+    <label>Select the Tree Species <span style="color: red;">*</span></label>
       <input
         type="text"
-        name="location"
-        class="search-input"
-        placeholder = "Example: Lewis..."
+        name="tree-species"
+        class="tree-search-input"
+        placeholder = "Example: Prunus..."
         autocomplete= "off"
-        onkeyup="liveSearch(this.value, this.nextElementSibling)"> 
-      <span class="location-results"></span>
+        onkeyup="liveSearch_tspecies(this.value, this.nextElementSibling)"> 
+      <span class="tree-results"></span>
   </div>
 
   <div class="form-group">
-          <label for="date-from">Date From <span style="color: red;">*</span></label>
-          <input type="date" id="date-from" name="date_from" required
-            min="2000-01-01">
+
+          <label for="size">Tree Size<span style="color: red;">*</span></label>
+          <select name="size" id="size">
+                <option value="" selected disabled>Select Size ....</option>
+    <option value="small">Small</option>
+    <option value="medium">Medium</option>
+    <option value="large">Large</option></select>
         </div>
 
-        <div class="form-group">
-          <label for="date-to">Date To <span style="color: red;">*</span></label>
-          <input type="date" id="date-to" name="date_to" required
-            min="2000-01-01">
-        </div>
       <input type="submit" value="Search" class="submit-btn">
     </form>
     <!-- Bird Update form -->
 
-    <form id="form-Update" action="tree/update.php" method="POST" style="display:none;">
-      <h4>Update Record</h4>
+    <form id="form-Update" action="tree/query.php" method="POST" style="display:none;">
+      <h4>Update Bird Observation Record!</h4>
+      <div class="form-group bird-selection-group">
+
+       <label>Select the location of your observation  <span style="color: red;">*</span></label>
+      <input
+        type="text"
+        name="location"
+        class="bird-search-input"
+        placeholder = "Example: Northern Wheatear.."
+        autocomplete= "off"
+        onkeyup="liveSearch_bspecies(this.value, this.nextElementSibling)"> 
+      <span class="bird-results"></span>
+</div>
+
+        <div class="form-group">
+          <label for="date-update">Date of Observation <span style="color: red;">*</span></label>
+          <input type="date" id="date-update" name="date_update" required
+            min="2000-01-01">
+        </div>
+
       <input type="submit" value="Update" class="submit-btn">
     </form>
   </div>
@@ -141,11 +164,61 @@ $results = $stmt->fetchAll(PDO::FETCH_ASSOC);
     }, 300);
   }
 
+    function liveSearch_tspecies(query, resultsContainer) {
+    clearTimeout(searchTimeout);
+    if (query.length < 2) {
+      resultsContainer.innerHTML = "";
+      return;
+    }
+    searchTimeout = setTimeout(() => {
+      fetch('search_tree_species.php?q=' + encodeURIComponent(query))
+        .then(r => r.text())
+        .then(data => { resultsContainer.innerHTML = data; })
+        .catch(err => console.error("Search Error:", err));
+    }, 300);
+  }
+
+      function liveSearch_bspecies(query, resultsContainer) {
+    clearTimeout(searchTimeout);
+    if (query.length < 2) {
+      resultsContainer.innerHTML = "";
+      return;
+    }
+    searchTimeout = setTimeout(() => {
+      fetch('search_bird_species.php?q=' + encodeURIComponent(query))
+        .then(r => r.text())
+        .then(data => { resultsContainer.innerHTML = data; })
+        .catch(err => console.error("Search Error:", err));
+    }, 300);
+  }
+
   function selectLocation(event, btn, desc) {
     event.preventDefault();
     const group = btn.closest(".location-selection-group");
     const input = group.querySelector(".search-input");
     const results = group.querySelector(".location-results");
+
+    input.value = desc;
+    input.style.border = "2px solid #4CAF50";
+    results.innerHTML = "";
+  }
+
+  function selectTreeSpecies(event, btn, desc) {
+    event.preventDefault();
+    const group = btn.closest(".tree-selection-group");
+    const input = group.querySelector(".tree-search-input");
+    const results = group.querySelector(".tree-results");
+
+    input.value = desc;
+    input.style.border = "2px solid #4CAF50";
+    results.innerHTML = "";
+  }
+
+    function selectBirdSpecies(event, btn, desc) {
+    event.preventDefault();
+    const group = btn.closest(".bird-selection-group");
+    const input = group.querySelector(".bird-search-input");
+    const results = group.querySelector(".bird-results");
 
     input.value = desc;
     input.style.border = "2px solid #4CAF50";

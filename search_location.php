@@ -27,7 +27,6 @@ if (!empty($value)) {
         }
 
     } catch (PDOException $e) {
-        // Log the error internally and show a generic message
         error_log('Database error in search_location.php: ' . $e->getMessage()); 
         echo 'Search unavailable.';
     }

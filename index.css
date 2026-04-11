@@ -76,7 +76,7 @@ body::after{
   font-size: clamp(15px, 1.2vw, 17px);
   line-height: 1.6;
   color: var(--muted);
-  text-shadow: 0 2px 8px rgba(0,0,0,.55);
+  text-shadow: 0 2px 8px white;
   text-wrap: pretty;
   hyphens: auto;
 }
@@ -118,18 +118,23 @@ body::after{
     font-weight: 500;
     letter-spacing: 0.3px;
   }
- .form-group select {
+ /* .form-group select {
     width: 100%;
     padding: 10px;
     box-sizing: border-box; 
     background: rgb(255, 255, 255); 
-    border: 1px solid rgba(255, 255, 255, 0.25);
+    border: 1px solid white;
     border-radius: 4px;
     font-size: 15px;
     font-family: inherit;
     color: white;
     transition: border-color .15s ease, background .15s ease;
-  }
+  } */
+
+  .form-group select {
+  background: rgba(0, 0, 0, 0.3);
+  color: white;
+}
   .submit-btn {
     width: 80%;
     padding: 10px 40px;
@@ -158,3 +163,25 @@ body::after{
   transform: translateY(0);
   filter: brightness(0.97);
 }
+
+.form-group input {
+  width: 100%;
+  padding: 10px;
+  box-sizing: border-box;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 4px;
+  font-size: 15px;
+  font-family: inherit;
+  color: white;
+}
+
+.form-group input:focus {
+  border-color: var(--orange);
+  background: white;
+  outline: none;
+}
+
+.search-input::placeholder,
+.tree-search-input::placeholder,
+.bird-search-input::placeholder { color: white; opacity: 1; }
