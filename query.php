@@ -3,7 +3,7 @@ session_start();
 include 'db_connect.php';
 $res = [];
 if (isset($_POST['submitBirdView'])) {
-    $queryName = 'Bird Observation Results from ';
+    $queryName = 'Here are your Bird Observation Results from ';
     $location= $_POST['location'];
     $date_from = $_POST['date_from'];
     $date_to = $_POST['date_to'];
@@ -11,6 +11,7 @@ if (isset($_POST['submitBirdView'])) {
     $queryAttribute2 = $_POST['date_to'];
         $queryFiller = ' to ';
         $queryFiller2 = ' in ';
+        $insertCount = '';
 
 
 
@@ -30,7 +31,7 @@ if (isset($_POST['submitBirdView'])) {
 }
 
 if (isset($_POST['submitTreeView'])) {
-    $queryName = 'Tree Observation Results of the species: ';
+    $queryName = 'Here are your Tree Observation Results of the species: ';
     $queryAttribute1 = $_POST['tree-species'];
     $queryAttribute2 = $_POST['size'];
     $queryFiller = 'and of Size: ';
@@ -39,6 +40,7 @@ if (isset($_POST['submitTreeView'])) {
     $var = 'Total';
     $var2 = 'XCoordinate';
     $var3 = 'YCoordinate';
+    $insertCount = '';
 
 
 
@@ -52,6 +54,39 @@ if (isset($_POST['submitTreeView'])) {
       $stmt->execute();
       
       $res = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+
+if (isset($_POST['Update'])) {
+    $queryName = 'Your Observation Has been Injected! ';
+    $bspecies = $_POST['bird-species'];
+    $location2 = $_POST['location'];
+    $date = $_POST['date-update'];
+    $queryAttribute1 = "The new number of Bird Observed Rows are: ";
+    $queryAttribute2 = "";
+    $queryFiller = '';
+    $queryFiller2 = '';
+    $location = '';
+    $var2 = '';
+    $var3 = '';
+
+
+    $query_TView = $_POST['Update'];
+$sql = "INSERT INTO Bird (BirdSpeciesID, Neighbourhood, ObservedDate) 
+        VALUES (
+            (SELECT ID FROM BirdSpecies WHERE SpeciesCommon = :species), 
+            :location, 
+            :obs_date
+        )";
+$stmt = $pdo->prepare($sql);
+
+$stmt->execute([
+    'species'  => $bspecies,
+    'location' => $location2,
+    'obs_date' => $date
+]);
+$var = ''; 
+
     }
 
 
@@ -73,14 +108,14 @@ if (isset($_POST['submitTreeView'])) {
 </head>
 <body class="reg_bod">
       <div class="content">
-                <h2>Here are your <?php echo $queryName ?>  <?php echo $queryAttribute1?> <?php echo $queryFiller?>  <?php echo $queryAttribute2?> <?php echo $queryFiller2?> <?php echo $location?> </h2>
+                <h2> <?php echo $queryName ?>  <?php echo $queryAttribute1?> <?php echo $queryFiller?>  <?php echo $queryAttribute2?> <?php echo $queryFiller2?> <?php echo $location?> </h2>
                   <div class="container">
   <div class="card">
         <div class="content">
         <ol>
             <?php foreach ($res as $row): ?>
                 <li>
-                    <span class="queryview"><?php echo htmlspecialchars($row[$var]); ?>   <?php echo htmlspecialchars($row[$var2]); ?>  <?php echo htmlspecialchars($row[$var3]); ?> </span> 
+                    <span class="queryview"><?php echo htmlspecialchars($row[$var]); ?>  <?php echo $insertCount; ?>  <?php echo htmlspecialchars($row[$var2]); ?>  <?php echo htmlspecialchars($row[$var3]); ?> </span> 
                 </li>
             <?php endforeach; ?>
 

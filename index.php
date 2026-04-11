@@ -108,18 +108,28 @@ $results_bird = $stmt_bird->fetchAll(PDO::FETCH_ASSOC);
 
     <form id="form-Update" action="query.php" method="POST" style="display:none;">
       <h4>Update Bird Observation Record!</h4>
-      <div class="form-group bird-selection-group">
-
+         <div class="form-group location-selection-group">
        <label>Select the location of your observation  <span style="color: red;">*</span></label>
       <input
         type="text"
         name="location"
+        class="search-input"
+        placeholder = "Example: Lewis..."
+        autocomplete= "off"
+        onkeyup="liveSearch(this.value, this.nextElementSibling)"> 
+      <span class="location-results"></span>
+</div>
+      <div class="form-group bird-selection-group">
+    <label>Select the Bird Species You Observed <span style="color: red;">*</span></label>
+      <input
+        type="text"
+        name="bird-species"
         class="bird-search-input"
-        placeholder = "Example: Northern Wheatear.."
+        placeholder = "Example: Prairie..."
         autocomplete= "off"
         onkeyup="liveSearch_bspecies(this.value, this.nextElementSibling)"> 
       <span class="bird-results"></span>
-</div>
+  </div>
 
         <div class="form-group">
           <label for="date-update">Date of Observation <span style="color: red;">*</span></label>

@@ -22,7 +22,7 @@ body{
   line-height: 1.55;
 }
 .search-input::placeholder {
-  color: white !important;
+  color: rgb(0, 0, 0) !important;
   opacity: 1 !important; 
 }
 .search-input::-webkit-input-placeholder { color: #ffffff !important; }
@@ -168,17 +168,17 @@ body::after{
   width: 100%;
   padding: 10px;
   box-sizing: border-box;
-  background: rgba(0, 0, 0, 0.3);
+  background: white;
   border: 1px solid rgba(255, 255, 255, 0.25);
   border-radius: 4px;
   font-size: 15px;
   font-family: inherit;
-  color: white;
+  color: rgb(1, 1, 1);
 }
 
 .form-group input:focus {
   border-color: var(--orange);
-  background: white;
+  background: rgb(255, 255, 255);
   outline: none;
 }
 
