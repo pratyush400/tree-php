@@ -1,3 +1,5 @@
+<!-- authors: Daniel and Pratyush -->
+
 <?php
 session_start();
 include 'db_connect.php';
@@ -29,31 +31,29 @@ if (isset($_POST['submitBirdView'])) {
       
       $res = $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
+// Tree post
 
 if (isset($_POST['submitTreeView'])) {
     $queryName = 'Here are your Tree Observation Results of the species: ';
-    $queryAttribute1 = $_POST['tree-species'];
+    $queryAttribute1 = $_POST['tree_species'];
     $queryAttribute2 = $_POST['size'];
     $queryFiller = 'and of Size: ';
     $queryFiller2 = '';
     $location = '';
-    $var = 'Total';
-    $var2 = 'XCoordinate';
-    $var3 = 'YCoordinate';
+
     $insertCount = '';
 
-
-
-    $TSpecies= $_POST['tree-species'];
+    $TSpecies= $_POST['tree_species'];
     $size = $_POST['size'];
     $query_TView = $_POST['submitTreeView'];
-    //   $stmt = $pdo->prepare("SELECT ID, XCoordinate, YCoordinate FROM Tree
-    //                         WHERE Tree.Species = '$TSpecies' AND Tree.MatureSize = '$size'");
-        $stmt = $pdo->prepare("INSERT COUNT(*) AS Total FROM Tree
-                            WHERE Tree.Species = '$TSpecies' AND Tree.MatureSize = '$size'");
+      $stmt = $pdo->prepare("SELECT ID, XCoordinate, YCoordinate FROM Tree
+                            WHERE Tree.Species = '$queryAttribute1' AND Tree.MatureSize = '$queryAttribute2' ");
       $stmt->execute();
-      
       $res = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+    $var = 'ID';
+    $var2 = 'XCoordinate';
+    $var3 = 'YCoordinate';
     }
 
 
@@ -74,19 +74,11 @@ if (isset($_POST['Update'])) {
     $query_TView = $_POST['Update'];
 $sql = "INSERT INTO Bird (BirdSpeciesID, Neighbourhood, ObservedDate) 
         VALUES (
-            (SELECT ID FROM BirdSpecies WHERE SpeciesCommon = :species), 
-            :location, 
-            :obs_date
-        )";
+            (SELECT ID FROM BirdSpecies WHERE SpeciesCommon = :species), '$location2', '$date')";
 $stmt = $pdo->prepare($sql);
 
-$stmt->execute([
-    'species'  => $bspecies,
-    'location' => $location2,
-    'obs_date' => $date
-]);
+$stmt->execute();
 $var = ''; 
-
     }
 
 
@@ -115,7 +107,7 @@ $var = '';
         <ol>
             <?php foreach ($res as $row): ?>
                 <li>
-                    <span class="queryview"><?php echo htmlspecialchars($row[$var]); ?>  <?php echo $insertCount; ?>  <?php echo htmlspecialchars($row[$var2]); ?>  <?php echo htmlspecialchars($row[$var3]); ?> </span> 
+                        <span class="queryview"><?php echo htmlspecialchars($row[$var]); ?>  <?php echo htmlspecialchars($row[$var2]); ?>  <?php echo htmlspecialchars($row[$var3]); ?> </span> 
                 </li>
             <?php endforeach; ?>
 

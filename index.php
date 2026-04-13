@@ -1,3 +1,4 @@
+<!-- authors: Daniel and Pratyush -->
 <?php
 session_start();
 include 'db_connect.php';
@@ -84,7 +85,7 @@ $results_bird = $stmt_bird->fetchAll(PDO::FETCH_ASSOC);
     <label>Select the Tree Species <span style="color: red;">*</span></label>
       <input
         type="text"
-        name="tree-species"
+        name="tree_species"
         class="tree-search-input"
         placeholder = "Example: Prunus..."
         autocomplete= "off"
